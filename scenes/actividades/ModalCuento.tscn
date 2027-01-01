@@ -1,0 +1,121 @@
+[gd_scene load_steps=10 format=3 uid="uid://modalcuento"]
+
+[ext_resource type="Script" uid="uid://d0xsll1nr64it" path="res://scenes/actividades/modal_cuento.gd" id="1_ruqkv"]
+[ext_resource type="Texture2D" uid="uid://c8l45lno7bnlr" path="res://assets/imagenes/Fondos/Fondo_paisaje.png" id="2_mxae3"]
+[ext_resource type="FontFile" uid="uid://d374supncvyy8" path="res://assets/fonts - copia/Sweetest Cat Ever.ttf" id="3_iupvo"]
+[ext_resource type="Texture2D" uid="uid://byfkd8q4138vs" path="res://assets/imagenes/botones/8.png" id="4_csj6f"]
+[ext_resource type="Texture2D" uid="uid://dvht68lo3xbc8" path="res://assets/imagenes/Fondos/hoja_antigua.png" id="5_ojdwa"]
+[ext_resource type="FontFile" uid="uid://nkvkgeu0cusq" path="res://assets/imagenes/fonts - copia/KGDarkSide.ttf" id="6_iupvo"]
+[ext_resource type="Texture2D" uid="uid://l3xrm3w1obnr" path="res://assets/imagenes/botones/regresar.png" id="6_mxae3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h0k2s"]
+texture = ExtResource("4_csj6f")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iupvo"]
+texture = ExtResource("6_mxae3")
+
+[node name="ModalCuento" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ruqkv")
+
+[node name="Fondo2" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -102.0
+offset_right = 100.0
+offset_bottom = 103.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_mxae3")
+expand_mode = 1
+
+[node name="HojaAntigua" type="Sprite2D" parent="."]
+position = Vector2(611, 276)
+rotation = -1.5708
+scale = Vector2(1.92519, 2.22226)
+texture = ExtResource("5_ojdwa")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 527.0
+offset_right = 375.0
+offset_bottom = 609.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_iupvo")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_h0k2s")
+text = "Español"
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 483.0
+offset_top = 527.0
+offset_right = 719.0
+offset_bottom = 609.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_iupvo")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_h0k2s")
+text = "Nahuatl
+"
+
+[node name="Button3" type="Button" parent="."]
+layout_mode = 0
+offset_left = 862.0
+offset_top = 525.0
+offset_right = 1098.0
+offset_bottom = 607.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_iupvo")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_h0k2s")
+text = "Pausar
+"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 323.0
+offset_top = 110.0
+offset_right = 859.0
+offset_bottom = 445.0
+horizontal_scroll_mode = 0
+
+[node name="Label" type="Label" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.24475, 0.0682311, 0, 1)
+theme_override_constants/line_spacing = -5
+theme_override_fonts/font = ExtResource("3_iupvo")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="LabelTitulo" type="Label" parent="."]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 6.0
+offset_right = 991.0
+offset_bottom = 89.0
+theme_override_colors/font_color = Color(0.168627, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_iupvo")
+theme_override_font_sizes/font_size = 33
+
+[node name="Button4" type="Button" parent="."]
+layout_mode = 0
+offset_right = 158.0
+offset_bottom = 65.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_iupvo")
+
+[connection signal="pressed" from="Button4" to="." method="_on_button_4_pressed"]
