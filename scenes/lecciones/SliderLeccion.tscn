@@ -1,0 +1,48 @@
+[gd_scene load_steps=2 format=3 uid="uid://slider"]
+[ext_resource type="Script" path="res://scripts/SliderLeccion.gd" id="1"]
+[node name="SliderLeccion" type="Control"]
+layout_mode=3
+anchors_preset=15
+script=ExtResource("1")
+[node name="Fondo" type="ColorRect" parent="."]
+layout_mode=1
+anchors_preset=15
+color=Color(0.1,0.45,0.25,1)
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode=1
+anchors_preset=15
+offset_left=60.0
+offset_top=30.0
+offset_right=-60.0
+offset_bottom=-30.0
+theme_override_constants/separation=20
+[node name="HBoxHeader" type="HBoxContainer" parent="VBox"]
+[node name="BtnVolver" type="Button" parent="VBox/HBoxHeader"]
+text="< Volver"
+[node name="LblTitulo" type="Label" parent="VBox/HBoxHeader"]
+text="Colores"
+size_flags_horizontal=3
+horizontal_alignment=1
+[node name="LblProgreso" type="Label" parent="VBox"]
+text="1 / 5"
+horizontal_alignment=1
+[node name="Imagen" type="TextureRect" parent="VBox"]
+custom_minimum_size=Vector2(0,300)
+stretch_mode=5
+size_flags_horizontal=3
+[node name="LblPalabra" type="Label" parent="VBox"]
+text="Palabra"
+horizontal_alignment=1
+[node name="BtnAudio" type="Button" parent="VBox"]
+text="Escuchar"
+custom_minimum_size=Vector2(0,60)
+[node name="HBoxNav" type="HBoxContainer" parent="VBox"]
+alignment=1
+theme_override_constants/separation=30
+[node name="BtnAnterior" type="Button" parent="VBox/HBoxNav"]
+text="< Anterior"
+custom_minimum_size=Vector2(140,50)
+[node name="BtnSiguiente" type="Button" parent="VBox/HBoxNav"]
+text="Siguiente >"
+custom_minimum_size=Vector2(140,50)
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]

@@ -1,0 +1,83 @@
+[gd_scene load_steps=11 format=3 uid="uid://dbmqwq1fjghaq"]
+
+[ext_resource type="Script" uid="uid://te7jr6usdnxy" path="res://scenes/lecciones/pronombres_1.gd" id="1_84i83"]
+[ext_resource type="Texture2D" uid="uid://c8l45lno7bnlr" path="res://assets/imagenes/Fondos/Fondo_paisaje.png" id="2_y4dne"]
+[ext_resource type="FontFile" uid="uid://26jb7wynw37k" path="res://assets/imagenes/fonts - copia/Bestime.ttf" id="3_f88gx"]
+[ext_resource type="FontFile" uid="uid://nkvkgeu0cusq" path="res://assets/imagenes/fonts - copia/KGDarkSide.ttf" id="4_ni25l"]
+[ext_resource type="Texture2D" uid="uid://ck3bhlu1uaggl" path="res://assets/imagenes/botones/12.png" id="5_kstyp"]
+[ext_resource type="Texture2D" uid="uid://byfkd8q4138vs" path="res://assets/imagenes/botones/8.png" id="6_5baaq"]
+[ext_resource type="Texture2D" uid="uid://l3xrm3w1obnr" path="res://assets/imagenes/botones/regresar.png" id="7_y4dne"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_84vng"]
+texture = ExtResource("5_kstyp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6xjd1"]
+texture = ExtResource("6_5baaq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f88gx"]
+texture = ExtResource("7_y4dne")
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_84i83")
+
+[node name="Fondo2" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -118.0
+offset_right = 1345.0
+offset_bottom = 766.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 2
+texture = ExtResource("2_y4dne")
+expand_mode = 1
+
+[node name="LblNombre" type="Label" parent="."]
+offset_left = 202.0
+offset_top = 61.0
+offset_right = 403.0
+offset_bottom = 153.0
+size_flags_horizontal = 6
+theme_override_colors/font_color = Color(0.601853, 0.0687547, 0.107971, 1)
+theme_override_fonts/font = ExtResource("3_f88gx")
+theme_override_font_sizes/font_size = 80
+horizontal_alignment = 3
+vertical_alignment = 1
+
+[node name="ImgColor" type="TextureRect" parent="."]
+offset_left = 186.0
+offset_top = 202.0
+offset_right = 444.0
+offset_bottom = 331.0
+
+[node name="BtnAudio" type="Button" parent="."]
+offset_left = 692.0
+offset_top = 272.0
+offset_right = 1017.0
+offset_bottom = 382.0
+theme_override_fonts/font = ExtResource("4_ni25l")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_84vng")
+text = "Escuchar"
+
+[node name="BtnSiguiente" type="Button" parent="."]
+offset_left = 694.0
+offset_top = 436.0
+offset_right = 1011.0
+offset_bottom = 539.0
+theme_override_fonts/font = ExtResource("4_ni25l")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_6xjd1")
+text = "Siguiente"
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="."]
+
+[node name="Button" type="Button" parent="."]
+offset_right = 172.0
+offset_bottom = 77.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_f88gx")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

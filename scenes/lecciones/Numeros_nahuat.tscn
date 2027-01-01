@@ -1,0 +1,97 @@
+[gd_scene load_steps=12 format=3 uid="uid://xbp72qa55sem"]
+
+[ext_resource type="Script" uid="uid://ca6t4q0jo21hj" path="res://scenes/lecciones/numeros_nahuat.gd" id="1_lug0l"]
+[ext_resource type="Texture2D" uid="uid://c8l45lno7bnlr" path="res://assets/imagenes/Fondos/Fondo_paisaje.png" id="2_lug0l"]
+[ext_resource type="Texture2D" uid="uid://gfrf6sbgf3r3" path="res://assets/imagenes/coloresNahuatl/marco.png" id="3_q84ot"]
+[ext_resource type="FontFile" uid="uid://26jb7wynw37k" path="res://assets/imagenes/fonts - copia/Bestime.ttf" id="4_lug0l"]
+[ext_resource type="FontFile" uid="uid://nkvkgeu0cusq" path="res://assets/imagenes/fonts - copia/KGDarkSide.ttf" id="4_vmx7j"]
+[ext_resource type="Texture2D" uid="uid://ck3bhlu1uaggl" path="res://assets/imagenes/botones/12.png" id="5_4va5p"]
+[ext_resource type="Texture2D" uid="uid://byfkd8q4138vs" path="res://assets/imagenes/botones/8.png" id="6_lqtxn"]
+[ext_resource type="Texture2D" uid="uid://l3xrm3w1obnr" path="res://assets/imagenes/botones/regresar.png" id="8_q84ot"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4xsxg"]
+texture = ExtResource("5_4va5p")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0yw7c"]
+texture = ExtResource("6_lqtxn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vmx7j"]
+texture = ExtResource("8_q84ot")
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_lug0l")
+
+[node name="Fondo2" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -95.0
+offset_top = -110.0
+offset_right = 1352.0
+offset_bottom = 781.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 2
+texture = ExtResource("2_lug0l")
+expand_mode = 1
+
+[node name="Marco" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(639, 357)
+scale = Vector2(0.179333, 0.155)
+texture = ExtResource("3_q84ot")
+
+[node name="FondoColor" type="ColorRect" parent="."]
+visible = false
+offset_left = 490.0
+offset_top = 132.0
+offset_right = 760.0
+offset_bottom = 338.0
+
+[node name="LblNombre" type="Label" parent="."]
+offset_left = 421.0
+offset_top = 64.0
+offset_right = 622.0
+offset_bottom = 156.0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.601853, 0.0687547, 0.107971, 1)
+theme_override_fonts/font = ExtResource("4_lug0l")
+theme_override_font_sizes/font_size = 80
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ImgColor" type="TextureRect" parent="."]
+offset_left = 455.0
+offset_top = 186.0
+offset_right = 713.0
+offset_bottom = 315.0
+
+[node name="BtnAudio" type="Button" parent="."]
+offset_left = 76.0
+offset_top = 463.0
+offset_right = 401.0
+offset_bottom = 573.0
+theme_override_fonts/font = ExtResource("4_vmx7j")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_4xsxg")
+text = "Escuchar"
+
+[node name="BtnSiguiente" type="Button" parent="."]
+offset_left = 878.0
+offset_top = 474.0
+offset_right = 1195.0
+offset_bottom = 577.0
+theme_override_fonts/font = ExtResource("4_vmx7j")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_0yw7c")
+text = "Siguiente"
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="."]
+
+[node name="Button" type="Button" parent="."]
+offset_right = 178.0
+offset_bottom = 78.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_vmx7j")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

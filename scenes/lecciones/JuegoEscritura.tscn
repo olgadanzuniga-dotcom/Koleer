@@ -1,0 +1,208 @@
+[gd_scene load_steps=21 format=3 uid="uid://bt5k24l2t8fbq"]
+
+[ext_resource type="Script" uid="uid://7rhqd278f723" path="res://scenes/lecciones/juego_escritura.gd" id="1_o8ell"]
+[ext_resource type="Texture2D" uid="uid://c8l45lno7bnlr" path="res://assets/imagenes/Fondos/Fondo_paisaje.png" id="2_n716c"]
+[ext_resource type="FontFile" uid="uid://nkvkgeu0cusq" path="res://assets/imagenes/fonts - copia/KGDarkSide.ttf" id="3_bxsig"]
+[ext_resource type="Script" uid="uid://cu1rxof0tp3gp" path="res://scenes/lecciones/area_dibujo.gd" id="3_d4nvd"]
+[ext_resource type="Texture2D" uid="uid://dfujj1uyoaq8o" path="res://assets/imagenes/Fondos/FONDO_BLANCO - copia.png" id="3_dditm"]
+[ext_resource type="FontFile" uid="uid://larogvyw5aq3" path="res://assets/imagenes/fonts - copia/Drawliner.otf" id="3_frlej"]
+[ext_resource type="Texture2D" uid="uid://ck3bhlu1uaggl" path="res://assets/imagenes/botones/12.png" id="4_frlej"]
+[ext_resource type="Texture2D" uid="uid://byfkd8q4138vs" path="res://assets/imagenes/botones/8.png" id="5_cmduq"]
+[ext_resource type="Texture2D" uid="uid://bvruuk555ysfi" path="res://assets/imagenes/botones/13.png" id="6_frlej"]
+[ext_resource type="Texture2D" uid="uid://da65f82mab8pi" path="res://assets/imagenes/botones/9.png" id="10_dditm"]
+[ext_resource type="Texture2D" uid="uid://c2q6jpfs5etqb" path="res://assets/imagenes/botones/11.png" id="11_qa8k0"]
+[ext_resource type="Texture2D" uid="uid://l3xrm3w1obnr" path="res://assets/imagenes/botones/regresar.png" id="12_qa8k0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cmduq"]
+texture = ExtResource("6_frlej")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n716c"]
+texture = ExtResource("4_frlej")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dditm"]
+texture = ExtResource("5_cmduq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jhdah"]
+texture = ExtResource("10_dditm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6m8jc"]
+texture = ExtResource("10_dditm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n7aej"]
+texture = ExtResource("5_cmduq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w3yxm"]
+texture = ExtResource("11_qa8k0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8kswu"]
+texture = ExtResource("12_qa8k0")
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_o8ell")
+
+[node name="Fondo2" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 1.0
+offset_right = 1273.0
+offset_bottom = 719.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 2
+texture = ExtResource("2_n716c")
+
+[node name="FondoBlanco-Copia" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(642.5, 304.5)
+scale = Vector2(0.645312, 0.536111)
+texture = ExtResource("3_dditm")
+
+[node name="Background" type="ColorRect" parent="."]
+visible = false
+offset_left = 68.0
+offset_top = 55.0
+offset_right = 1236.0
+offset_bottom = 566.0
+color = Color(1, 1, 1, 0)
+
+[node name="LblPalabra" type="Label" parent="."]
+offset_left = 154.0
+offset_top = 247.0
+offset_right = 690.0
+offset_bottom = 475.0
+size_flags_horizontal = 6
+theme_override_colors/font_color = Color(0.304929, 0.0167636, 0.0369332, 0.815686)
+theme_override_fonts/font = ExtResource("3_frlej")
+theme_override_font_sizes/font_size = 200
+horizontal_alignment = 3
+vertical_alignment = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="AreaDibujo" type="ColorRect" parent="CanvasLayer"]
+offset_left = 43.0
+offset_top = 52.0
+offset_right = 1212.0
+offset_bottom = 561.0
+color = Color(1, 1, 1, 0)
+script = ExtResource("3_d4nvd")
+
+[node name="BotonBorrar" type="Button" parent="CanvasLayer/AreaDibujo"]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 606.0
+offset_right = 348.0
+offset_bottom = 714.0
+theme_override_colors/font_color = Color(0.756863, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_bxsig")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_cmduq")
+text = "Borrar"
+
+[node name="LabelNombre" type="Label" parent="CanvasLayer/AreaDibujo"]
+layout_mode = 0
+offset_left = 51.0
+offset_top = -21.0
+offset_right = 426.0
+offset_bottom = 123.0
+theme_override_fonts/font = ExtResource("3_bxsig")
+theme_override_font_sizes/font_size = 30
+
+[node name="BtnAudio" type="Button" parent="."]
+offset_left = 477.0
+offset_top = 599.0
+offset_right = 802.0
+offset_bottom = 709.0
+theme_override_fonts/font = ExtResource("3_bxsig")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_n716c")
+text = "Escuchar"
+
+[node name="LblInstruccion" type="Label" parent="."]
+offset_left = 79.0
+offset_top = 56.0
+offset_right = 288.0
+offset_bottom = 153.0
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.601853, 0.0687547, 0.107971, 1)
+theme_override_fonts/font = ExtResource("3_bxsig")
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 3
+vertical_alignment = 1
+
+[node name="BtnSiguiente" type="Button" parent="."]
+offset_left = 932.0
+offset_top = 604.0
+offset_right = 1249.0
+offset_bottom = 707.0
+theme_override_fonts/font = ExtResource("3_bxsig")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_dditm")
+text = "Siguiente"
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="."]
+
+[node name="BtnGrabar" type="Button" parent="."]
+offset_left = 71.0
+offset_top = 460.0
+offset_right = 437.0
+offset_bottom = 554.0
+theme_override_fonts/font = ExtResource("3_bxsig")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_jhdah")
+text = "Grabar"
+
+[node name="BtnSi" type="Button" parent="."]
+offset_left = 729.0
+offset_top = 139.0
+offset_right = 948.0
+offset_bottom = 227.0
+theme_override_fonts/font = ExtResource("3_bxsig")
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxTexture_6m8jc")
+text = "si"
+
+[node name="BtnNo" type="Button" parent="."]
+offset_left = 983.0
+offset_top = 140.0
+offset_right = 1204.0
+offset_bottom = 228.0
+theme_override_fonts/font = ExtResource("3_bxsig")
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxTexture_n7aej")
+text = "Intentar"
+
+[node name="LblEvaluar" type="Label" parent="."]
+offset_left = 982.0
+offset_top = 449.0
+offset_right = 1196.0
+offset_bottom = 569.0
+size_flags_horizontal = 6
+theme_override_colors/font_color = Color(0.601853, 0.0687547, 0.107971, 1)
+theme_override_fonts/font = ExtResource("3_bxsig")
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 3
+vertical_alignment = 1
+
+[node name="BtnEscuchar" type="Button" parent="."]
+offset_left = 680.0
+offset_top = 458.0
+offset_right = 968.0
+offset_bottom = 549.0
+theme_override_fonts/font = ExtResource("3_bxsig")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_w3yxm")
+text = "Mi voz"
+
+[node name="Button" type="Button" parent="."]
+offset_left = 7.0
+offset_top = 13.0
+offset_right = 160.0
+offset_bottom = 73.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_8kswu")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
