@@ -1,0 +1,190 @@
+[gd_scene load_steps=24 format=3 uid="uid://home"]
+
+[ext_resource type="Script" uid="uid://d1g7ws4wi88v1" path="res://scripts/Home.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c8l45lno7bnlr" path="res://assets/imagenes/Fondos/Fondo_paisaje.png" id="2_ty1ao"]
+[ext_resource type="Texture2D" uid="uid://c2q6jpfs5etqb" path="res://assets/imagenes/botones/11.png" id="3_hsodw"]
+[ext_resource type="FontFile" uid="uid://26jb7wynw37k" path="res://assets/imagenes/fonts - copia/Bestime.ttf" id="4_0kdue"]
+[ext_resource type="Texture2D" uid="uid://da65f82mab8pi" path="res://assets/imagenes/botones/9.png" id="5_bbp0q"]
+[ext_resource type="Script" uid="uid://bx3fw3drqllbt" path="res://scenes/home/grid_menu.gd" id="5_esm83"]
+[ext_resource type="Texture2D" uid="uid://byfkd8q4138vs" path="res://assets/imagenes/botones/8.png" id="6_rhw3g"]
+[ext_resource type="Texture2D" uid="uid://c345wsmqwxt5x" path="res://assets/imagenes/HOME/PANEL.png" id="7_bbp0q"]
+[ext_resource type="Texture2D" uid="uid://ck3bhlu1uaggl" path="res://assets/imagenes/botones/12.png" id="7_kccng"]
+[ext_resource type="Texture2D" uid="uid://c5wpeuotbugsu" path="res://assets/imagenes/HOME/CUENTOS.png" id="8_rhw3g"]
+[ext_resource type="Texture2D" uid="uid://besucw18ah03" path="res://assets/imagenes/HOME/PANEL3.png" id="9_4jx0l"]
+[ext_resource type="Script" uid="uid://5nj0v08muc4v" path="res://scenes/home/panel1.gd" id="9_a7whw"]
+[ext_resource type="Texture2D" uid="uid://djj5aasypp23g" path="res://assets/imagenes/HOME/Colores.png" id="9_kccng"]
+[ext_resource type="Texture2D" uid="uid://dumyebr47ort2" path="res://assets/imagenes/HOME/JUEGOS.png" id="10_hsodw"]
+[ext_resource type="Texture2D" uid="uid://48857twuvj6g" path="res://assets/imagenes/HOME/PANEL2.png" id="10_qnf6t"]
+[ext_resource type="Script" uid="uid://cre2frq8qkv61" path="res://scenes/home/panel_3.gd" id="12_esm83"]
+[ext_resource type="Script" uid="uid://drw6218n6lvnv" path="res://scenes/home/panel_2.gd" id="15_vub6t"]
+[ext_resource type="Texture2D" uid="uid://l3xrm3w1obnr" path="res://assets/imagenes/botones/regresar.png" id="18_vub6t"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4jx0l"]
+texture = ExtResource("5_bbp0q")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qnf6t"]
+texture = ExtResource("6_rhw3g")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a7whw"]
+texture = ExtResource("7_kccng")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_esm83"]
+texture = ExtResource("3_hsodw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yikgj"]
+texture = ExtResource("18_vub6t")
+
+[node name="Home" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 198.0
+offset_bottom = 123.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Fondo2" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -119.0
+offset_top = -82.0
+offset_right = -75.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ty1ao")
+expand_mode = 1
+
+[node name="GridMenu" type="GridContainer" parent="."]
+layout_mode = 2
+anchor_left = 0.00390625
+anchor_right = 0.00390625
+offset_left = 42.0
+offset_top = 59.0
+offset_right = 1240.0
+offset_bottom = 179.0
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 3
+script = ExtResource("5_esm83")
+metadata/_edit_use_anchors_ = true
+
+[node name="BtnLecciones" type="Button" parent="GridMenu"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("4_0kdue")
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxTexture_4jx0l")
+text = "Lecciones
+Aprende palabras y colores"
+
+[node name="BtnActividades" type="Button" parent="GridMenu"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("4_0kdue")
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxTexture_qnf6t")
+text = "Actividades
+Lee cuentos en tu lengua"
+
+[node name="BtnJuegos" type="Button" parent="GridMenu"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("4_0kdue")
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxTexture_a7whw")
+text = "Juegos
+Diviertete aprendiendo"
+
+[node name="Header" type="HBoxContainer" parent="."]
+layout_mode = 2
+offset_left = 40.0
+offset_top = 20.0
+offset_right = 1240.0
+offset_bottom = 43.0
+
+[node name="LblTitulo" type="Label" parent="Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.859741, 0.326011, 0.222243, 1)
+text = "Raices Educativas"
+
+[node name="BtnSalir" type="Button" parent="Header"]
+visible = false
+custom_minimum_size = Vector2(52.7, 11.67)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_esm83")
+text = "Salir"
+
+[node name="VBox" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 20.0
+offset_right = -40.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="LblMenu" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.443701, 0.156655, 0.177586, 1)
+theme_override_fonts/font = ExtResource("4_0kdue")
+text = "Que quieres hacer hoy?"
+
+[node name="Panel" type="Sprite2D" parent="."]
+position = Vector2(237, 360)
+scale = Vector2(0.724026, 0.681435)
+texture = ExtResource("7_bbp0q")
+script = ExtResource("9_a7whw")
+
+[node name="Colores" type="Sprite2D" parent="Panel"]
+position = Vector2(-2.76233, -4.40247)
+scale = Vector2(0.764328, 0.841124)
+texture = ExtResource("9_kccng")
+
+[node name="Panel3" type="Sprite2D" parent="."]
+position = Vector2(1042, 365)
+scale = Vector2(0.701944, 0.683652)
+texture = ExtResource("9_4jx0l")
+script = ExtResource("12_esm83")
+
+[node name="Juegos" type="Sprite2D" parent="Panel3"]
+position = Vector2(17.8077, -8.77637)
+scale = Vector2(0.673124, 0.701515)
+texture = ExtResource("10_hsodw")
+
+[node name="Panel2" type="Sprite2D" parent="."]
+position = Vector2(640, 362)
+scale = Vector2(0.714751, 0.675532)
+texture = ExtResource("10_qnf6t")
+script = ExtResource("15_vub6t")
+
+[node name="Cuentos" type="Sprite2D" parent="Panel2"]
+position = Vector2(4.19727, -11.4724)
+scale = Vector2(0.816136, 0.908995)
+texture = ExtResource("8_rhw3g")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 634.0
+offset_right = 191.0
+offset_bottom = 687.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_yikgj")
+
+[connection signal="pressed" from="GridMenu/BtnLecciones" to="." method="_on_btn_lecciones_pressed"]
+[connection signal="pressed" from="GridMenu/BtnJuegos" to="." method="_on_btn_juegos_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
