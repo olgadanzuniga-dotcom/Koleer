@@ -1,0 +1,208 @@
+[gd_scene load_steps=30 format=3 uid="uid://cdy3gbtukyyf8"]
+
+[ext_resource type="Script" uid="uid://c7fhgcd0iwcx6" path="res://scenes/personaje_elección.gd" id="1_rirxc"]
+[ext_resource type="Texture2D" uid="uid://da3q7dqf8qccm" path="res://Captura de pantalla 2026-05-07 142627.png" id="1_xvalt"]
+[ext_resource type="Script" uid="uid://bnkxwby1uqarm" path="res://scenes/personaje_persona.gd" id="2_b1pmb"]
+[ext_resource type="Texture2D" uid="uid://vlrj6rtubqd2" path="res://assets/personajes/personaje_sheet.png" id="2_xvalt"]
+[ext_resource type="Texture2D" uid="uid://jm7wnr14ji4s" path="res://assets/imagenes/kolber_sin_fondo.png" id="4_auoqv"]
+[ext_resource type="FontFile" uid="uid://nkvkgeu0cusq" path="res://assets/imagenes/fonts - copia/KGDarkSide.ttf" id="5_4w6sy"]
+[ext_resource type="Script" uid="uid://chtcpkh37llss" path="res://scenes/ajolote.gd" id="5_b1pmb"]
+[ext_resource type="Texture2D" uid="uid://2fu4ebbeo1ci" path="res://assets/imagenes/Fondos/ajilote.png" id="6_4h8dm"]
+[ext_resource type="Texture2D" uid="uid://da65f82mab8pi" path="res://assets/imagenes/botones/9.png" id="6_ink26"]
+[ext_resource type="Texture2D" uid="uid://ck3bhlu1uaggl" path="res://assets/imagenes/botones/12.png" id="9_rirxc"]
+[ext_resource type="Script" uid="uid://t4mrhgwoouxu" path="res://scenes/label_personaje.gd" id="10_ink26"]
+[ext_resource type="Texture2D" uid="uid://l3xrm3w1obnr" path="res://assets/imagenes/botones/regresar.png" id="12_vti64"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1ehy"]
+size = Vector2(1200, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_auoqv"]
+atlas = ExtResource("2_xvalt")
+region = Rect2(0, 0, 258, 273)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hrhk4"]
+atlas = ExtResource("2_xvalt")
+region = Rect2(258, 0, 258, 273)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1pmb"]
+atlas = ExtResource("2_xvalt")
+region = Rect2(516, 0, 258, 273)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4h8dm"]
+atlas = ExtResource("2_xvalt")
+region = Rect2(774, 0, 258, 273)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vti64"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_auoqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hrhk4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1pmb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4h8dm")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n1ehy"]
+radius = 109.0
+height = 218.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vti64"]
+texture = ExtResource("6_ink26")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdnqt"]
+atlas = ExtResource("6_4h8dm")
+region = Rect2(0, 0, 345, 461)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4w6sy"]
+atlas = ExtResource("6_4h8dm")
+region = Rect2(345, 0, 345, 461)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ink26"]
+atlas = ExtResource("6_4h8dm")
+region = Rect2(690, 0, 345, 461)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rirxc"]
+atlas = ExtResource("6_4h8dm")
+region = Rect2(0, 0, 345, 461)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vti64"]
+atlas = ExtResource("6_4h8dm")
+region = Rect2(1035, 0, 345, 461)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ho3dl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rdnqt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4w6sy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ink26")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rirxc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vti64")
+}],
+"loop": true,
+"name": &"ide",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vylx4"]
+radius = 70.0
+height = 188.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ho3dl"]
+texture = ExtResource("9_rirxc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vylx4"]
+texture = ExtResource("12_vti64")
+
+[node name="Personaje_elección" type="Node2D"]
+script = ExtResource("1_rirxc")
+
+[node name="CapturaDePantalla2026-05-07142627" type="Sprite2D" parent="."]
+position = Vector2(632, 307)
+scale = Vector2(1.89124, 2.11719)
+texture = ExtResource("1_xvalt")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(656, 515)
+shape = SubResource("RectangleShape2D_n1ehy")
+one_way_collision_margin = 0.0
+debug_color = Color(0.524926, 0.0403109, 0.484248, 1)
+
+[node name="personaje_persona" type="CharacterBody2D" parent="."]
+script = ExtResource("2_b1pmb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="personaje_persona"]
+position = Vector2(405, 367)
+scale = Vector2(0.6, 0.693)
+sprite_frames = SubResource("SpriteFrames_vti64")
+animation = &"idle"
+frame = 2
+frame_progress = 0.00328568
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="personaje_persona"]
+position = Vector2(400, 360)
+shape = SubResource("CapsuleShape2D_n1ehy")
+
+[node name="KolberSinFondo" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(619, 131)
+scale = Vector2(0.692996, 0.635098)
+texture = ExtResource("4_auoqv")
+
+[node name="Button_niño" type="Button" parent="."]
+offset_left = 303.0
+offset_top = 510.0
+offset_right = 497.0
+offset_bottom = 584.0
+theme_override_fonts/font = ExtResource("5_4w6sy")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_vti64")
+text = "Conetl"
+
+[node name="Ajolote" type="CharacterBody2D" parent="."]
+script = ExtResource("5_b1pmb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ajolote"]
+position = Vector2(892, 425)
+scale = Vector2(0.3, 0.316)
+sprite_frames = SubResource("SpriteFrames_ho3dl")
+animation = &"ide"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ajolote"]
+position = Vector2(886, 387)
+shape = SubResource("CapsuleShape2D_vylx4")
+
+[node name="Button2_ajolote" type="Button" parent="."]
+offset_left = 794.0
+offset_top = 515.0
+offset_right = 972.0
+offset_bottom = 582.0
+theme_override_fonts/font = ExtResource("5_4w6sy")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_ho3dl")
+text = "Ajol"
+
+[node name="Label_personaje" type="Label" parent="."]
+offset_left = 37.0
+offset_top = 6.0
+offset_right = 1307.0
+offset_bottom = 89.0
+theme_override_fonts/font = ExtResource("5_4w6sy")
+theme_override_font_sizes/font_size = 55
+text = "Por favor escoge un personaje "
+script = ExtResource("10_ink26")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 27.0
+offset_top = 512.0
+offset_right = 207.0
+offset_bottom = 586.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_vylx4")
+
+[connection signal="pressed" from="Button_niño" to="." method="_on_button_niño_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

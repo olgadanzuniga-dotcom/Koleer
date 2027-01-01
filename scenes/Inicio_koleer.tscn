@@ -1,0 +1,84 @@
+[gd_scene load_steps=10 format=3 uid="uid://c5mhqfv1bowi6"]
+
+[ext_resource type="Texture2D" uid="uid://bmwpibfpxf3sn" path="res://assets/imagenes/Fondos/fondo_ima_video.png" id="1_vnke0"]
+[ext_resource type="Script" uid="uid://b5k1xuqo1elsh" path="res://scenes/inicio_koleer.gd" id="1_y2tkx"]
+[ext_resource type="FontFile" uid="uid://nkvkgeu0cusq" path="res://assets/imagenes/fonts - copia/KGDarkSide.ttf" id="2_4mo4r"]
+[ext_resource type="Texture2D" uid="uid://byfkd8q4138vs" path="res://assets/imagenes/botones/8.png" id="3_wmk8g"]
+[ext_resource type="VideoStream" uid="uid://cg68nqx3nxo6m" path="res://assets/imagenes/Fondos/Video-Project-3.ogv" id="3_y2tkx"]
+[ext_resource type="Texture2D" uid="uid://c2q6jpfs5etqb" path="res://assets/imagenes/botones/11.png" id="4_vnke0"]
+[ext_resource type="Texture2D" uid="uid://br2bkcfedqf6s" path="res://assets/imagenes/Fondos/fondo_ori.png" id="5_wmk8g"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e8gcp"]
+texture = ExtResource("4_vnke0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y2tkx"]
+texture = ExtResource("3_wmk8g")
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y2tkx")
+
+[node name="Fondo_imagen" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(647, 459)
+scale = Vector2(1.2375, 1.3921)
+texture = ExtResource("1_vnke0")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+layout_mode = 0
+offset_left = -114.0
+offset_top = -103.0
+offset_right = 1386.0
+offset_bottom = 829.0
+stream = ExtResource("3_y2tkx")
+autoplay = true
+expand = true
+loop = true
+
+[node name="Button-tuto" type="Button" parent="."]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 545.0
+offset_right = 390.0
+offset_bottom = 644.0
+theme_override_fonts/font = ExtResource("2_4mo4r")
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxTexture_e8gcp")
+text = "Tutorial"
+
+[node name="Button_lengua" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 934.0
+offset_top = 565.0
+offset_right = 1257.0
+offset_bottom = 664.0
+theme_override_fonts/font = ExtResource("2_4mo4r")
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxTexture_e8gcp")
+text = "Lengua"
+
+[node name="Button_iniciar" type="Button" parent="."]
+layout_mode = 0
+offset_left = 849.0
+offset_top = 535.0
+offset_right = 1191.0
+offset_bottom = 662.0
+theme_override_fonts/font = ExtResource("2_4mo4r")
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxTexture_y2tkx")
+text = "Iniciar"
+
+[node name="CopiaDeCopiaDePresentacionProyectoNegociosFormalAzul(2)2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(966, 541)
+texture = ExtResource("5_wmk8g")
+
+[connection signal="pressed" from="Button-tuto" to="." method="_on_buttontuto_pressed"]
+[connection signal="pressed" from="Button_iniciar" to="." method="_on_button_iniciar_pressed"]

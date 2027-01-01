@@ -1,0 +1,280 @@
+[gd_scene load_steps=37 format=3 uid="uid://bsp8j8i0jhu03"]
+
+[ext_resource type="Texture2D" uid="uid://bweucjx7ohqo1" path="res://assets/imagenes/Fondos/mexico.png" id="1_imowv"]
+[ext_resource type="Script" uid="uid://cnmve2d2j2tx6" path="res://scenes/mexico.gd" id="1_q6nck"]
+[ext_resource type="Texture2D" uid="uid://vlrj6rtubqd2" path="res://assets/personajes/personaje_sheet.png" id="2_j8qsh"]
+[ext_resource type="Script" uid="uid://cf23fcgmlgfeu" path="res://scenes/mapa_sprite.gd" id="2_q6nck"]
+[ext_resource type="Script" uid="uid://cfoaeqs3hyst8" path="res://scenes/personaje.gd" id="2_rdi5f"]
+[ext_resource type="Texture2D" uid="uid://d3y3tmdh0v7b1" path="res://assets/imagenes/Fondos/fondo pixel.webp" id="3_i8o4x"]
+[ext_resource type="Script" uid="uid://b4pbuqpu5bwrd" path="res://scenes/fondo_imagen.gd" id="3_owjt3"]
+[ext_resource type="Texture2D" uid="uid://cnkurmv4qxibn" path="res://assets/imagenes/Fondos/textura madera.jpg" id="6_6j4kx"]
+[ext_resource type="FontFile" uid="uid://nkvkgeu0cusq" path="res://assets/imagenes/fonts - copia/KGDarkSide.ttf" id="6_c15jj"]
+[ext_resource type="Texture2D" uid="uid://bvruuk555ysfi" path="res://assets/imagenes/botones/13.png" id="7_6j4kx"]
+[ext_resource type="Texture2D" uid="uid://b0d7ohdgs7e1e" path="res://assets/imagenes/Fondos/mapa oficial.jpeg" id="11_owjt3"]
+[ext_resource type="Texture2D" uid="uid://cc7v0mfbfti6n" path="res://assets/imagenes/botones/ladoizq.png" id="12_bgaru"]
+[ext_resource type="Texture2D" uid="uid://l3xrm3w1obnr" path="res://assets/imagenes/botones/regresar.png" id="12_em2p6"]
+[ext_resource type="Texture2D" uid="uid://7cyv5tt0pncv" path="res://assets/imagenes/botones/ladodere.png" id="13_15sxc"]
+[ext_resource type="Texture2D" uid="uid://dvr74l7gno25" path="res://assets/imagenes/botones/arriba.png" id="14_n8s6n"]
+[ext_resource type="Texture2D" uid="uid://uhulgpb0aa0s" path="res://assets/imagenes/botones/abajo.png" id="15_fvyt1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdi5f"]
+atlas = ExtResource("1_imowv")
+region = Rect2(0, 0, 833, 552)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6j4kx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rdi5f")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.8
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_auoqv"]
+atlas = ExtResource("2_j8qsh")
+region = Rect2(0, 0, 258, 273)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hrhk4"]
+atlas = ExtResource("2_j8qsh")
+region = Rect2(258, 0, 258, 273)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1pmb"]
+atlas = ExtResource("2_j8qsh")
+region = Rect2(516, 0, 258, 273)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4h8dm"]
+atlas = ExtResource("2_j8qsh")
+region = Rect2(774, 0, 258, 273)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdnqt"]
+atlas = ExtResource("2_j8qsh")
+region = Rect2(1032, 0, 258, 273)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4w6sy"]
+atlas = ExtResource("2_j8qsh")
+region = Rect2(1290, 0, 258, 273)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ink26"]
+atlas = ExtResource("2_j8qsh")
+region = Rect2(1548, 0, 258, 273)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rirxc"]
+atlas = ExtResource("2_j8qsh")
+region = Rect2(1806, 0, 258, 273)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j8qsh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_auoqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hrhk4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1pmb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4h8dm")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rdnqt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4w6sy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ink26")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rirxc")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n8s6n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0a514"]
+radius = 127.094
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6j4kx"]
+texture = ExtResource("6_6j4kx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c15jj"]
+texture = ExtResource("7_6j4kx")
+expand_margin_left = 20.0
+expand_margin_right = 21.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l7awi"]
+texture = ExtResource("12_bgaru")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bgaru"]
+texture = ExtResource("13_15sxc")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t1xix"]
+texture = ExtResource("14_n8s6n")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_15sxc"]
+texture = ExtResource("15_fvyt1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jorga"]
+texture = ExtResource("12_em2p6")
+
+[node name="Mexico" type="Node2D"]
+script = ExtResource("1_q6nck")
+
+[node name="FondoImagen" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(-4000, -4000)
+scale = Vector2(1, 0.996889)
+texture = ExtResource("3_i8o4x")
+region_enabled = true
+region_rect = Rect2(0, 9000, 0, 9000)
+script = ExtResource("3_owjt3")
+
+[node name="MapaOficial" type="Sprite2D" parent="."]
+position = Vector2(653, -25)
+scale = Vector2(2.08116, 2.10575)
+texture = ExtResource("11_owjt3")
+
+[node name="MapaSprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(737.703, 404.154)
+scale = Vector2(1.21894, 1.19293)
+sprite_frames = SubResource("SpriteFrames_6j4kx")
+animation = &"idle"
+frame_progress = 0.514057
+offset = Vector2(0.5, 0.5)
+script = ExtResource("2_q6nck")
+
+[node name="Personaje" type="CharacterBody2D" parent="."]
+script = ExtResource("2_rdi5f")
+
+[node name="Camera2D" type="Camera2D" parent="Personaje"]
+position = Vector2(637, 358)
+position_smoothing_enabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Personaje"]
+position = Vector2(576.25, 449.375)
+scale = Vector2(0.284883, 0.325092)
+sprite_frames = SubResource("SpriteFrames_j8qsh")
+animation = &"walk"
+frame_progress = 0.338092
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Personaje"]
+position = Vector2(744, 486)
+shape = SubResource("CapsuleShape2D_n8s6n")
+
+[node name="ZonaTenek" type="Area2D" parent="."]
+position = Vector2(535, 505)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaTenek"]
+position = Vector2(179, -148)
+shape = SubResource("CircleShape2D_0a514")
+
+[node name="ZonaNahuatl" type="Area2D" parent="ZonaTenek"]
+position = Vector2(722, 336)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaTenek/ZonaNahuatl"]
+position = Vector2(-334, -293)
+shape = SubResource("CircleShape2D_0a514")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PanelLengua" type="PanelContainer" parent="CanvasLayer"]
+visible = false
+custom_minimum_size = Vector2(300, 150)
+offset_left = 609.0
+offset_top = 233.0
+offset_right = 854.0
+offset_bottom = 429.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_6j4kx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelLengua"]
+custom_minimum_size = Vector2(300, 150)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LabelNombre" type="Label" parent="CanvasLayer/PanelLengua/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_c15jj")
+
+[node name="LabelDato" type="Label" parent="CanvasLayer/PanelLengua/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_c15jj")
+
+[node name="BtnEntrar" type="Button" parent="CanvasLayer/PanelLengua/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(0.397955, 0.194281, 0.114205, 1)
+theme_override_fonts/font = ExtResource("6_c15jj")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxTexture_c15jj")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+
+[node name="Button" type="Button" parent="CanvasLayer2"]
+anchors_preset = -1
+anchor_right = 0.081
+anchor_bottom = 0.11
+offset_left = 843.0
+offset_top = 507.0
+offset_right = 868.32
+offset_bottom = 545.8
+theme_override_styles/normal = SubResource("StyleBoxTexture_l7awi")
+
+[node name="Button2" type="Button" parent="CanvasLayer2"]
+offset_left = 1049.0
+offset_top = 511.0
+offset_right = 1178.0
+offset_bottom = 625.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_bgaru")
+
+[node name="Button3" type="Button" parent="CanvasLayer2"]
+anchors_preset = -1
+anchor_right = 0.174
+anchor_bottom = 0.204
+offset_left = 928.0
+offset_top = 452.0
+offset_right = 870.28
+offset_bottom = 398.12
+theme_override_styles/normal = SubResource("StyleBoxTexture_t1xix")
+
+[node name="Button4" type="Button" parent="CanvasLayer2"]
+anchors_preset = -1
+anchor_right = 0.257
+anchor_bottom = 0.19
+offset_left = 954.0
+offset_top = 565.0
+offset_right = 744.04
+offset_bottom = 538.2
+theme_override_styles/normal = SubResource("StyleBoxTexture_15sxc")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 45.0
+offset_top = 633.0
+offset_right = 180.0
+offset_bottom = 682.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_jorga")
+
+[connection signal="pressed" from="CanvasLayer/PanelLengua/VBoxContainer/BtnEntrar" to="." method="_on_btn_entrar_pressed"]
+[connection signal="button_down" from="CanvasLayer2/Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="CanvasLayer2/Button" to="." method="_on_button_button_up"]
+[connection signal="button_down" from="CanvasLayer2/Button2" to="." method="_on_button_2_button_down"]
+[connection signal="button_up" from="CanvasLayer2/Button2" to="." method="_on_button_2_button_up"]
+[connection signal="button_down" from="CanvasLayer2/Button3" to="." method="_on_button_3_button_down"]
+[connection signal="button_up" from="CanvasLayer2/Button3" to="." method="_on_button_3_button_up"]
+[connection signal="button_down" from="CanvasLayer2/Button4" to="." method="_on_button_4_button_down"]
+[connection signal="button_up" from="CanvasLayer2/Button4" to="." method="_on_button_4_button_up"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

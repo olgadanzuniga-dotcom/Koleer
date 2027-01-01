@@ -1,0 +1,294 @@
+[gd_scene load_steps=3 format=3 uid="uid://cn5aty3nmnso3"]
+
+[ext_resource type="Script" uid="uid://by8d6127cynmg" path="res://scenes/PersonajeMapa.gd" id="2"]
+
+[sub_resource type="GDScript" id="GDScript_a1qka"]
+script/source = "extends Node2D
+
+# ==================== ZONAS DEL MAPA ====================
+# Cada zona tiene: nombre, lengua, datos interesantes y escena destino
+const ZONAS = {
+	\"tenek\": {
+		\"nombre\": \"Región Huasteca — Tének\",
+		\"color\": Color(0.1, 0.42, 0.54),
+		\"color_hover\": Color(0.14, 0.56, 0.71),
+		\"datos\": [
+			\"🌿 El Tének es una lengua de la familia maya hablada en la Huasteca.\",
+			\"👥 Más de 95,000 personas hablan Tének en San Luis Potosí y Tamaulipas.\",
+			\"🎵 La Huapanguera y la danza del Tamuatz son parte de la cultura Tének.\",
+			\"🌽 La palabra 'Tének' significa 'los que viven en el campo y el agua'.\",
+			\"📚 El Tének tiene una estructura fonética regular que ayuda a aprender a leer.\",
+		],
+		\"escena\": \"res://scenes/ZonaTenek.tscn\",
+		\"rect\": Rect2(240, 112, 112, 96)
+	},
+	\"nahuatl\": {
+		\"nombre\": \"Región Centro — Náhuatl\",
+		\"color\": Color(0.54, 0.23, 0.0),
+		\"color_hover\": Color(0.75, 0.33, 0.0),
+		\"datos\": [
+			\"⭐ El Náhuatl fue la lengua del Imperio Azteca y sigue viva hoy.\",
+			\"👥 Más de 120,000 hablantes de Náhuatl en SLP y Tamaulipas.\",
+			\"🌺 Palabras como chocolate, tomate y aguacate vienen del Náhuatl.\",
+			\"🏔️ El Náhuatl significa 'hablar con claridad y melodiosamente'.\",
+			\"📖 Es la lengua indígena con más hablantes en todo México.\",
+		],
+		\"escena\": \"res://scenes/ZonaNahuatl.tscn\",
+		\"rect\": Rect2(160, 160, 144, 112)
+	}
+}
+
+# ==================== NODOS ====================
+@onready var personaje: CharacterBody2D = $Personaje
+@onready var panel_info: PanelContainer = $UI/PanelInfo
+@onready var lbl_zona: Label = $UI/PanelInfo/VBox/LblZona
+@onready var lbl_dato: Label = $UI/PanelInfo/VBox/LblDato
+@onready var btn_entrar: Button = $UI/PanelInfo/VBox/BtnEntrar
+@onready var panel_dato: PanelContainer = $UI/PanelDato
+@onready var lbl_dato_flotante: Label = $UI/PanelDato/LblDatoFlotante
+@onready var timer_dato: Timer = $TimerDato
+@onready var joystick: Control = $UI/Joystick
+@onready var joystick_knob: Control = $UI/Joystick/Knob
+
+# ==================== VARIABLES ====================
+var zona_actual: String = \"\"
+var dato_index: int = 0
+var joystick_activo: bool = false
+var joystick_origen: Vector2 = Vector2.ZERO
+var joystick_input: Vector2 = Vector2.ZERO
+var RADIO_JOYSTICK: float = 60.0
+
+# ==================== INICIALIZACIÓN ====================
+func _ready():
+	panel_info.visible = false
+	panel_dato.visible = false
+	btn_entrar.pressed.connect(_on_entrar_pressed)
+	timer_dato.timeout.connect(_on_timer_dato)
+	timer_dato.wait_time = 4.0
+	_configurar_joystick()
+
+func _configurar_joystick():
+	joystick.gui_input.connect(_on_joystick_input)
+
+# ==================== PROCESO PRINCIPAL ====================
+func _process(_delta):
+	_verificar_zona()
+	_actualizar_panel()
+
+func _verificar_zona():
+	var pos = personaje.position
+	var zona_detectada = \"\"
+
+	for key in ZONAS:
+		if ZONAS[key][\"rect\"].has_point(pos):
+			zona_detectada = key
+			break
+
+	if zona_detectada != zona_actual:
+		zona_actual = zona_detectada
+		dato_index = 0
+		if zona_actual != \"\":
+			_mostrar_panel_zona()
+			_mostrar_dato_flotante()
+			timer_dato.start()
+		else:
+			panel_info.visible = false
+			panel_dato.visible = false
+			timer_dato.stop()
+
+func _mostrar_panel_zona():
+	if zona_actual == \"\":
+		return
+	var zona = ZONAS[zona_actual]
+	lbl_zona.text = zona[\"nombre\"]
+	lbl_zona.modulate = zona[\"color_hover\"]
+	btn_entrar.text = \"▶ Explorar \" + (\"Tének\" if zona_actual == \"tenek\" else \"Náhuatl\")
+	panel_info.visible = true
+
+func _mostrar_dato_flotante():
+	if zona_actual == \"\":
+		return
+	var zona = ZONAS[zona_actual]
+	var datos = zona[\"datos\"]
+	lbl_dato_flotante.text = datos[dato_index % datos.size()]
+	panel_dato.visible = true
+
+	var anim = create_tween()
+	panel_dato.modulate.a = 0
+	anim.tween_property(panel_dato, \"modulate:a\", 1.0, 0.4)
+
+func _on_timer_dato():
+	if zona_actual == \"\":
+		return
+	dato_index += 1
+	_mostrar_dato_flotante()
+
+func _actualizar_panel():
+	pass
+
+# ==================== ENTRAR A ZONA ====================
+func _on_entrar_pressed():
+	if zona_actual == \"\":
+		return
+	var escena = ZONAS[zona_actual][\"escena\"]
+	Global.lengua_seleccionada = zona_actual
+	get_tree().change_scene_to_file(escena)
+
+# ==================== JOYSTICK VIRTUAL ====================
+func _on_joystick_input(event: InputEvent):
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			joystick_activo = true
+			joystick_origen = event.position
+		else:
+			joystick_activo = false
+			joystick_input = Vector2.ZERO
+			joystick_knob.position = Vector2(60, 60)
+
+	if event is InputEventScreenDrag and joystick_activo:
+		var delta = event.position - joystick_origen
+		if delta.length() > RADIO_JOYSTICK:
+			delta = delta.normalized() * RADIO_JOYSTICK
+		joystick_input = delta / RADIO_JOYSTICK
+		joystick_knob.position = Vector2(60, 60) + delta
+
+func get_joystick_input() -> Vector2:
+	return joystick_input
+"
+
+[node name="MapaMexico" type="Node2D"]
+script = SubResource("GDScript_a1qka")
+
+[node name="Fondo" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 380.0
+color = Color(0.05, 0.08, 0.15, 1)
+
+[node name="MapaSprite" type="Sprite2D" parent="."]
+position = Vector2(320, 190)
+
+[node name="ZonaTenek" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0.6)
+offset_left = 240.0
+offset_top = 112.0
+offset_right = 352.0
+offset_bottom = 208.0
+color = Color(0.1, 0.42, 0.54, 0.4)
+
+[node name="LabelTenek" type="Label" parent="ZonaTenek"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 108.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 10
+text = "TÉNEK"
+
+[node name="ZonaNahuatl" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0.6)
+offset_left = 160.0
+offset_top = 160.0
+offset_right = 304.0
+offset_bottom = 272.0
+color = Color(0.54, 0.23, 0, 0.4)
+
+[node name="LabelNahuatl" type="Label" parent="ZonaNahuatl"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 140.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 10
+text = "NÁHUATL"
+
+[node name="TimerDato" type="Timer" parent="."]
+wait_time = 4.0
+
+[node name="Personaje" type="CharacterBody2D" parent="."]
+position = Vector2(320, 190)
+script = ExtResource("2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Personaje"]
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Personaje"]
+
+[node name="Sombra" type="ColorRect" parent="Personaje"]
+modulate = Color(1, 1, 1, 0.5)
+offset_left = -8.0
+offset_top = 16.0
+offset_right = 8.0
+offset_bottom = 20.0
+color = Color(0, 0, 0, 0.3)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="PanelInfo" type="PanelContainer" parent="UI"]
+visible = false
+offset_left = 16.0
+offset_top = 200.0
+offset_right = 320.0
+offset_bottom = 360.0
+
+[node name="VBox" type="VBoxContainer" parent="UI/PanelInfo"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LblZona" type="Label" parent="UI/PanelInfo/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Zona"
+
+[node name="LblDato" type="Label" parent="UI/PanelInfo/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="BtnEntrar" type="Button" parent="UI/PanelInfo/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Explorar"
+
+[node name="PanelDato" type="PanelContainer" parent="UI"]
+visible = false
+offset_left = 330.0
+offset_top = 16.0
+offset_right = 624.0
+offset_bottom = 120.0
+
+[node name="LblDatoFlotante" type="Label" parent="UI/PanelDato"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="BtnVolver" type="Button" parent="UI"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 120.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 14
+text = "← Volver"
+
+[node name="Joystick" type="Control" parent="UI"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 400.0
+offset_top = 240.0
+offset_right = 520.0
+offset_bottom = 360.0
+
+[node name="Base" type="ColorRect" parent="UI/Joystick"]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 120.0
+color = Color(1, 1, 1, 0.1)
+
+[node name="Knob" type="ColorRect" parent="UI/Joystick"]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 45.0
+offset_right = 75.0
+offset_bottom = 75.0
+color = Color(1, 1, 1, 0.4)
