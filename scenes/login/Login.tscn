@@ -1,0 +1,133 @@
+[gd_scene load_steps=12 format=3 uid="uid://login"]
+
+[ext_resource type="Script" uid="uid://box8j4wyypy7p" path="res://scripts/Login.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c8l45lno7bnlr" path="res://assets/imagenes/Fondos/Fondo_paisaje.png" id="2_44qrr"]
+[ext_resource type="Texture2D" uid="uid://flwp2btbcq4v" path="res://assets/imagenes/Fondos/fondologing.png" id="3_0n45b"]
+[ext_resource type="Script" uid="uid://ddkdvfhekcc8v" path="res://scenes/login/tarjeta.gd" id="4_0n45b"]
+[ext_resource type="FontFile" uid="uid://nkvkgeu0cusq" path="res://assets/imagenes/fonts - copia/KGDarkSide.ttf" id="4_1qq2c"]
+[ext_resource type="Texture2D" uid="uid://byfkd8q4138vs" path="res://assets/imagenes/botones/8.png" id="5_xypqe"]
+[ext_resource type="Texture2D" uid="uid://c2q6jpfs5etqb" path="res://assets/imagenes/botones/11.png" id="6_lswtm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tppii"]
+texture = ExtResource("3_0n45b")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_17jje"]
+texture = ExtResource("5_xypqe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v1cbj"]
+texture = ExtResource("6_lswtm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0n45b"]
+texture = ExtResource("5_xypqe")
+
+[node name="Login" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -119.0
+offset_top = -86.0
+offset_right = 126.0
+offset_bottom = 95.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_44qrr")
+expand_mode = 1
+
+[node name="Tarjeta" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -307.0
+offset_right = 233.0
+offset_bottom = 271.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_tppii")
+script = ExtResource("4_0n45b")
+
+[node name="VBox" type="VBoxContainer" parent="Tarjeta"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="Titulo" type="Label" parent="Tarjeta/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.922128, 0.431115, 0.351725, 1)
+theme_override_fonts/font = ExtResource("4_1qq2c")
+theme_override_font_sizes/font_size = 26
+text = "Raices Educativas"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="Tarjeta/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0142752, 0.0142752, 0.0142752, 1)
+theme_override_fonts/font = ExtResource("4_1qq2c")
+text = "Bienvenido!"
+horizontal_alignment = 1
+
+[node name="LblUsuario" type="Label" parent="Tarjeta/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.203548, 0.152205, 0.0812507, 1)
+theme_override_fonts/font = ExtResource("4_1qq2c")
+text = "Usuario"
+
+[node name="InputUsuario" type="LineEdit" parent="Tarjeta/VBox"]
+layout_mode = 2
+placeholder_text = "Tu nombre de usuario"
+
+[node name="LblPassword" type="Label" parent="Tarjeta/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_1qq2c")
+text = "Contrasena"
+
+[node name="InputPassword" type="LineEdit" parent="Tarjeta/VBox"]
+layout_mode = 2
+placeholder_text = "Contrasena"
+secret = true
+
+[node name="BtnEntrar" type="Button" parent="Tarjeta/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_17jje")
+text = "Entrar!"
+
+[node name="LblError" type="Label" parent="Tarjeta/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 1
+
+[node name="BtnMaestro" type="Button" parent="Tarjeta/VBox"]
+custom_minimum_size = Vector2(23, 50)
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_styles/normal = SubResource("StyleBoxTexture_v1cbj")
+text = "Soy maestro"
+
+[node name="Buttonregresar" type="Button" parent="."]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 29.0
+offset_right = 177.0
+offset_bottom = 94.0
+theme_override_fonts/font = ExtResource("4_1qq2c")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_0n45b")
+text = "Regresar"
+
+[connection signal="pressed" from="Buttonregresar" to="." method="_on_button_pressed"]
